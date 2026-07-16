@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Transparent time-to-solution and TCO demonstrator for EVITA PE.PA3.">
+    <title>NEXOPE Cost Awareness Lab</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <p class="eyebrow">NEXOPE / EVITA PE.PA3 pre-application demonstrator</p>
+      <h1>Cost Awareness Lab</h1>
+      <p>Measure time to solution, expose assumptions and compare lifecycle costs without hiding the model.</p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="benchmark-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">Module 1</p>
+            <h2 id="benchmark-title">Time-to-solution constraints</h2>
+          </div>
+          <p>Repeat a deterministic workload and inspect variation across runs.</p>
+        </div>
+        <div class="compact-grid">
+          <label>Problem size<input id="problemSize" type="number" min="1000" max="50000000" value="250000"></label>
+          <label>Measured repetitions<input id="repetitions" type="number" min="1" max="100" value="7"></label>
+          <button id="run-benchmark" type="button">Run benchmark</button>
+        </div>
+        <p id="benchmark-error" class="error" role="alert"></p>
+        <div id="benchmark-output" class="benchmark-output" aria-live="polite">
+          <p>Run the benchmark to generate a local measurement.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tco-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">Module 2</p>
+            <h2 id="tco-title">Total Cost of Ownership</h2>
+          </div>
+          <p>Edit the assumptions. Every result is derived by the documented formula.</p>
+        </div>
+
+        <form id="tco-form">
+          <div class="form-grid">
+            <label>Scenario name<input id="name" value="Reference compute asset" required></label>
+            <label>Analysis period (years)<input id="analysisYears" type="number" min="1" max="50" value="5" required></label>
+            <label>Purchase cost (EUR)<input id="purchaseCost" type="number" min="0" step="0.01" value="48000" required></label>
+            <label>Residual value (EUR)<input id="residualValue" type="number" min="0" step="0.01" value="4000" required></label>
+            <label>Decommissioning (EUR)<input id="decommissioningCost" type="number" min="0" step="0.01" value="1500" required></label>
+            <label>Average IT power (kW)<input id="averagePowerKw" type="number" min="0" step="0.01" value="3.2" required></label>
+            <label>PUE<input id="pue" type="number" min="1" max="5" step="0.01" value="1.4" required></label>
+            <label>Operating hours / year<input id="annualOperatingHours" type="number" min="1" max="8760" value="5000" required></label>
+            <label>Electricity (EUR/kWh)<input id="electricityPricePerKwh" type="number" min="0" step="0.001" value="0.24" required></label>
+            <label>Maintenance / year<input id="annualMaintenance" type="number" min="0" step="0.01" value="2400" required></label>
+            <label>Software / year<input id="annualSoftware" type="number" min="0" step="0.01" value="1000" required></label>
+            <label>Support / year<input id="annualSupport" type="number" min="0" step="0.01" value="1800" required></label>
+            <label>Downtime hours / year<input id="annualDowntimeHours" type="number" min="0" max="8760" step="0.1" value="12" required></label>
+            <label>Downtime cost / hour<input id="downtimeCostPerHour" type="number" min="0" step="0.01" value="150" required></label>
+            <label>Jobs / year<input id="jobsPerYear" type="number" min="1" step="1" value="12000" required></label>
+          </div>
+          <button type="submit">Recalculate TCO</button>
+          <p id="tco-error" class="error" role="alert"></p>
+        </form>
+
+        <div id="tco-results" class="result-grid" aria-live="polite"></div>
+
+        <h3>Electricity-price sensitivity</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Price scenario</th><th>Price</th><th>Lifecycle TCO</th><th>Cost/job</th></tr></thead>
+            <tbody id="sensitivity-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel note" aria-labelledby="boundary-title">
+        <h2 id="boundary-title">Scope boundary</h2>
+        <p>This is an educational pre-application demonstrator, not financial advice, a procurement quotation or a validated model of a named HPC system. Replace all assumptions with traceable data before using the model in a real decision.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Code: MIT License. Educational content: CC BY-SA 4.0. Copyright 2026 NEXOPE S.R.L. SOCIETA' BENEFIT.</p>
+    </footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
